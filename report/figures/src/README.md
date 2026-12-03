@@ -1,6 +1,6 @@
 # Figure sources
 
-`design-arch.html` draws `../design-arch.png` (architecture, Chapter 4). Render it at twice the
+`design-arch.html` draws `../design-arch.png` (architecture, Section 3). Render it at twice the
 size with Playwright, from this folder:
 
 ```bash

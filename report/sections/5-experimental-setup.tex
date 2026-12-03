@@ -1,0 +1,84 @@
+\section{Experimental Setup}\label{sec:setup}
+The prototype is evaluated in two ways: automated tests that check each part against its
+specification, and comparisons against a reference or an alternative, as agreed with the advisor
+(Section~\ref{sec:success}). Every comparison uses the synthetic demo files described below, so no
+real personal document is involved. Table~\ref{tab:evaluations} lists the comparisons and where
+their results are reported.
+
+\begin{table}[ht]
+  \centering
+  \small
+  \caption{The fall comparisons: the question, the data, the measure and the section with the
+    result.}\label{tab:evaluations}
+  \begin{tabular}{p{0.24\textwidth}p{0.3\textwidth}p{0.26\textwidth}l}
+    \toprule
+    Comparison & Data & Measure & Result \\
+    \midrule
+    Rule engine against labelled errors & 2 demo files, 17 labelled errors, values entered correctly & errors found, findings on error-free files & \ref{sec:demo-eval} \\
+    Reading the fields & 23 error-free document images, 90 stated values & values read correctly & \ref{sec:extraction-eval} \\
+    Model alone against model + rule engine & 19 cases (2 error-free, 17 errors), 3 runs & errors found, further findings, cost, time & \ref{sec:model-comparison} \\
+    Automated accessibility & 3 pages, desktop and mobile & Lighthouse score, failed checks & \ref{sec:a11y-eval} \\
+    Generated against hand-compiled checklist & 2 profiles, official pages & matched, missing, extra, wrong items & \ref{sec:checklist-eval} \\
+    General chat assistants & ChatGPT and Claude, 2 profiles & the same as above, citations & \ref{sec:chat-eval} \\
+    Usability & 3 participants, 5 tasks & completion, time, SUS & \ref{sec:usability-eval} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Test strategy}
+The tests follow the structure of the system. The rule engine is a set of pure functions, so every
+check kind is tested with invented documents and a fixed trip, including the boundary cases (a
+passport that expires exactly three months after the return, an insurance that ends one day
+early). The requirement files are tested for consistency: every rule cites a known source, every
+field it reads exists with the right type, and no rule reads a document that no checklist item
+asks for. Integration tests run the API against a real PostgreSQL database inside a transaction
+that is rolled back; they cover registration and login, ownership (another user's file answers
+\emph{not found}), encryption at rest, deletion of files together with their rows, the check of an
+application file and the demo files. The web client is tested with Vitest and Testing Library,
+including a test that fails when the Turkish and English translation files differ in their keys.
+
+On 3 December 2026 the backend has 270 tests and the web client 42. Every pull request runs them
+in GitHub Actions, and the \texttt{main} branch accepts a change only when both checks pass. Two
+lessons from the tests themselves: tests must not depend on the developer's settings file, and
+they must count only the rows they create, because the development database also holds the demo
+account. Both were found when tests passed in CI but failed on the development machine, and were
+fixed in the tests, not in the code.
+
+The flow was also tried by hand in Chrome and Safari on a laptop and on a phone, including a
+photograph taken with the phone's camera; Section~\ref{sec:web} lists what this found.
+
+
+\subsection{Demo files and setup}\label{sec:demo}
+Two synthetic application files serve the demonstration and the evaluation of
+Section~\ref{ch:evaluation}: an employed applicant to the Netherlands with 14 documents and a
+student to Norway with 9. Every person, number and organisation in them is invented, and their
+titles say SAMPLE. Each file holds field values that satisfy every rule of its destination and
+profile, and a list of labelled errors; an error changes one thing, either removing a document or
+setting one value, and names the finding it must produce. A loader checks every value against the
+field types of the catalogue, so a demo file cannot drift from the data model.
+
+A second command loads the files into the running system as a demo account: one application file
+per demo file, a one-page PDF marked SAMPLE for every document, and the field values entered as an
+applicant would enter them. Labelled errors can be applied on request, so the findings page has
+something to show. Because the command replaces the account's files, it accepts only addresses
+under a reserved example domain.
+
+The whole system starts with one command, \texttt{docker compose --profile app up --build}: the
+database, the API, which updates the tables and loads the requirement data and the demo account
+when it starts, and the web client served by nginx, which forwards \texttt{/api} to the API on
+the same origin. Only the web client's port is published, and only on the local machine
+(\reqid{NFR-07}).
+
+
+\subsection{Spring experiment design}
+\begin{description}[style=nextline,leftmargin=1.2cm]
+  \item[AS1] A generator produces about 200 labelled synthetic files with more than 1,000
+    documents, rendered with scanning artefacts; a test set is frozen before any tuning. The
+    hybrid system and the model alone are compared per error type with precision, recall, F1,
+    false-alarm rate, time and cost per file.
+  \item[AS2] Human reviewers check a subset of the test set; their accuracy and time are compared
+    with the hybrid system's on the same files.
+  \item[AS3] Pairs of snapshots of the official pages are labelled meaningful, minor or cosmetic;
+    the change detector is compared with a plain text-diff baseline with precision, recall, F1,
+    false-alarm rate and detection delay.
+\end{description}

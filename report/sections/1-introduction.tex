@@ -1,15 +1,15 @@
-\chapter{Introduction}\label{ch:intro}
+\section{Introduction}\label{ch:intro}
 
-\section{Problem and motivation}
+\subsection{Problem and motivation}
 An applicant for a Schengen short-stay visa in Türkiye prepares a file of about a dozen documents:
 a passport, a photograph, an application form, travel and accommodation bookings, insurance, bank
 statements and proof of employment or study. What exactly is required is spread over several
 official pages. A Commission decision lists the supporting documents common to all Schengen
-states for applicants in Türkiye~\autocite{eu2021harmonised}, and each state adds its own
+states for applicants in Türkiye~\cite{eu2021harmonised}, and each state adds its own
 checklist with its own wording, limits and exceptions. Table~\ref{tab:nl-no} shows how two states
 differ on the same points: Norway asks for translations into English or Norwegian and refuses
 supporting documents older than six months, while the checklist of the Netherlands states neither
-rule~\autocite{nl2025checklist,no2025checklist}.
+rule~\cite{nl2025checklist,no2025checklist}.
 
 The documents must also agree with each other and with the trip. The insurance has to cover every
 day of the stay, the leave in the employer's letter has to cover the trip, the passport has to
@@ -27,7 +27,7 @@ applicant's documents are checked against them by rules that give the same answe
 every result points back to its source. The system helps to prepare a file. It does not predict
 or influence the decision, which rests with the consulate.
 
-\section{Objectives}
+\subsection{Objectives}
 The project pursues the five objectives of the approved proposal:
 \begin{description}
   \item[H1 Personalisation] a checklist for the applicant's destination, visa type, profile and dates;
@@ -37,7 +37,7 @@ The project pursues the five objectives of the approved proposal:
   \item[H5 Measurable AI performance] the AI components are evaluated against baselines.
 \end{description}
 
-\section{Research questions}\label{sec:rq}
+\subsection{Research questions}\label{sec:rq}
 \begin{description}
   \item[AS1] Does a hybrid approach (vision-language model and rule engine) detect missing and
     inconsistent documents in multi-document application files better than an LLM-only approach,
@@ -47,15 +47,15 @@ The project pursues the five objectives of the approved proposal:
     cosmetic page changes?
 \end{description}
 
-\section{Scope}
+\subsection{Scope}
 % ADR 0001 and its amendment.
 The pilot covers the Schengen short-stay visa (type C) for tourism, applied for in Türkiye, for
 employed and student applicants. The Netherlands is the main destination; Norway is added as a
 second national layer because its checklist states a translation requirement. Predicting visa
 decisions, legal advice and submitting applications on the applicant's behalf are out of scope.
 
-\section{Contributions}
-Chapter~\ref{ch:background} shows that the building blocks exist separately: document
+\subsection{Contributions}
+Section~\ref{ch:background} shows that the building blocks exist separately: document
 understanding models extract fields, rule frameworks validate identity documents, and
 retrieval-augmented systems cite passages. The project does not claim any of these as new. Its
 contribution is their combination for one concrete task, and the measurement of that combination:
@@ -81,13 +81,12 @@ same model is compared with and without the rule engine on the demo files. Sourc
 review, the full evaluation and the comparison with human reviewers follow in the spring
 semester.
 
-\section{Organisation of the report}
-Chapter~\ref{ch:background} describes the visa process and the related work.
-Chapter~\ref{ch:requirements} states the functional and non-functional requirements.
-Chapter~\ref{ch:design} presents the architecture, the data model and the rule kinds.
-Chapter~\ref{ch:implementation} describes what has been built so far.
-Chapter~\ref{ch:evaluation} sets out how the system is tested and how the research questions will
-be answered. Chapter~\ref{ch:management} covers the plan, the risks and the progress against the
-plan. Chapter~\ref{ch:ethics} discusses personal data, consent and the limits of what the system
-may claim. Chapter~\ref{ch:conclusion} summarises the state of the work and the plan for the
-spring semester.
+\subsection{Organisation of the report}
+The report follows the structure of the course template. Section~\ref{ch:background} describes the
+visa process and the related work. Section~\ref{ch:design} states the requirements and presents
+the architecture, the rule schema, the data model and the AI components.
+Section~\ref{sec:methodology} explains the approach, the development process, the schedule and
+risks, and the ethical and legal considerations. Section~\ref{sec:setup} describes the tests, the
+demo files with labelled errors and the comparisons. Section~\ref{sec:preliminary} reports what
+was built in the fall and the results so far, and Section~\ref{ch:conclusion} summarises the state
+of the work and the plan for the spring semester.

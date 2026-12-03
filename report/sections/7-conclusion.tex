@@ -1,26 +1,33 @@
-\chapter{Conclusion and Future Work}\label{ch:conclusion}
+\section{Conclusion}\label{ch:conclusion}
 
-\section{State of the work}
+\subsection{State of the work}
 The fall semester set out to build a working prototype of the document pre-check for the
-Schengen short-stay visa from Türkiye. On 20 November 2026 the prototype covers the Netherlands
+Schengen short-stay visa from Türkiye. On 3 December 2026 the prototype covers the Netherlands
 and Norway for employed and student applicants. The requirements are versioned data in which
 every checklist item and rule cites its official passage; the web client shows the checklist in
 Turkish and English, keeps an application file with its steps, stores the uploaded documents
-encrypted, and checks the entered fields with a deterministic rule engine whose every finding
-names its documents, fields and source. The whole system starts with one command.
+encrypted, and checks the fields of the documents with a deterministic rule engine whose every
+finding names its documents, fields and source. The fields are entered by hand or read from the
+document image by a language model and confirmed by the applicant. The whole system starts with
+one command.
 
 Against the fall success criteria of Section~\ref{sec:success}: the flow from profile to
 checklist, upload, field entry and findings works for both profiles; on the demo files every
 labelled error is reported and the error-free files give no finding; the system starts from the
-README and all tests pass in CI. The comparison of the generated checklist with a hand-compiled
-one and with a general chat assistant, and the comparison of a model with and without the rule
-engine, are made in the remaining weeks (Section~\ref{sec:model-comparison}).
+README and all tests pass in CI. The model read all 90 stated values of the error-free demo
+images after one change of its prompt. Given the same images, the model alone found 16 of the 17
+labelled errors and raised 6.5 further points per file; with the rule engine it found all 17 and
+raised none (Section~\ref{sec:model-comparison}). An automated accessibility check scored 100 on
+all six pages and views. The comparisons of the generated checklist with a hand-compiled one and
+with two general chat assistants, and the usability check, are made in the first week of
+December (Sections~\ref{sec:checklist-eval}, \ref{sec:chat-eval} and~\ref{sec:usability-eval}).
 
-The main limitation is that the applicant still enters the fields; the documents themselves are
-not read yet. Reading them with a model is the work of the coming weeks, and only on synthetic
-documents.
+The main limitation is the data: every document is synthetic, clean and rendered by the project
+itself, and the reading prompt was adjusted on the same images it was evaluated on. Whether the
+results hold for scanned or photographed real documents, for more destinations and for more error
+types is the question of the spring semester.
 
-\section{Future work}
+\subsection{Future work}
 The spring semester follows the proposal (Section~\ref{sec:rq}):
 \begin{itemize}
   \item a generator of about 200 labelled synthetic application files with a frozen test set, and
