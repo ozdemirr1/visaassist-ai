@@ -1,93 +1,144 @@
-% VisaAssist AI -- CMPE 491/492 Senior Design Project report
-% Compile on Overleaf with: Compiler = pdfLaTeX, bibliography tool = Biber (Menu > Settings).
-% Citation style: Chicago author-date (course requirement), via biblatex-chicago.
-% When the department's official "Senior Design Project Final Report" template is
-% published, move the chapters/ files into it; the chapter files do not depend on this preamble.
+% VisaAssist AI -- CMPE 491 report (Report1), on the official Istanbul Bilgi University thesis
+% template. Compile with pdfLaTeX and BibTeX: latexmk -pdf main.tex
+% styles/ibu-thesis.sty and figures/LOGO.png come from the course template and are not kept in the
+% repository (see README.md).
+\documentclass[a4paper,12pt]{article}
 
-\documentclass[12pt,a4paper,oneside]{report}
-
-% ---------------------------------------------------------------- fonts and language
+%
+%% PACKAGE IMPORTS
+%
+\PassOptionsToPackage{table}{xcolor}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage{lmodern}
 \usepackage[english]{babel}
-\usepackage{csquotes}
 \usepackage{microtype}
-
-% ---------------------------------------------------------------- page layout
-\usepackage[a4paper,top=2.5cm,bottom=2.5cm,left=3cm,right=2.5cm]{geometry} % 3 cm left margin for binding
-\usepackage{setspace}
-\onehalfspacing
-\usepackage{fancyhdr}
-\setlength{\headheight}{14pt}
-\addtolength{\topmargin}{-2pt}
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[R]{\small\nouppercase{\leftmark}}
-\fancyfoot[C]{\thepage}
-\renewcommand{\headrulewidth}{0.4pt}
-\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\thepage}\renewcommand{\headrulewidth}{0pt}}
-
-% ---------------------------------------------------------------- figures, tables, lists
-\usepackage{graphicx}
-\graphicspath{{figures/}}
+\usepackage{styles/ibu-thesis}
+\usepackage{subcaption}
 \usepackage{booktabs}
 \usepackage{tabularx}
 \usepackage{longtable}
-\usepackage[font=small,labelfont=bf]{caption}
-\usepackage{enumitem}
+\usepackage{array}
+\usepackage{url}
+\graphicspath{{figures/}}
+\hypersetup{hidelinks}
 \setlist{itemsep=2pt,topsep=4pt}
-\usepackage[table]{xcolor}
-\usepackage{listings}
-\lstset{basicstyle=\ttfamily\footnotesize,breaklines=true,frame=single,columns=fullflexible}
-\usepackage[nottoc]{tocbibind}
+\lstset{basicstyle=\ttfamily\footnotesize,breaklines=true,frame=single,columns=fullflexible,numbers=none}
 
-% ---------------------------------------------------------------- bibliography (Chicago author-date)
-\usepackage[authordate,backend=biber,noibid]{biblatex-chicago}
-\addbibresource{references.bib}
-
-% ---------------------------------------------------------------- links (load late)
-\usepackage[hidelinks]{hyperref}
-\usepackage{bookmark}
-
-% ---------------------------------------------------------------- project macros
+%
+%% MACROS
+%
 \newcommand{\project}{VisaAssist AI}
-\newcommand{\reqid}[1]{\texttt{#1}}          % requirement and rule identifiers, e.g. \reqid{FR-09}
-\newcommand{\todo}[1]{\textcolor{orange!80!black}{[TODO: #1]}} % remove before submission
+\newcommand{\reqid}[1]{\texttt{#1}}
 \newcommand{\semester}{Fall 2026}
+
+%
+%% THESIS TITLE
+%
+\thesistitle{VisaAssist AI: AI-Assisted Visa Guidance and Document Pre-Check Platform}
+
+%
+%% AUTHOR INFORMATION
+%
+\authors[1]{Furkan Özdemir}
+\authorsid[1]{123200171}
+
+%
+%% SUPERVISOR INFORMATION
+%
+\supervisors[1]{Doğan Çörüş}
+
+%
+%% AFFILIATION INFORMATION
+%
+\faculty{Faculty of Engineering and Natural Sciences}
+\degree{Bachelor of Science}
+\department{Department of Computer Engineering}
+\submissiondate{December, 2026}
+
+%
+%% Applicants for a Schengen short-stay visa in Türkiye prepare a file of about a dozen documents from requirements that are spread over several official pages and differ between destination states. General-purpose AI assistants answer such questions fluently, but they do not show which official sentence a requirement comes from, whether it is still in force, or whether the applicant's own documents agree with each other. \\ VisaAssist AI turns the official requirements into versioned data in which every checklist item and every rule cites its source passage. It builds a checklist for the applicant's destination and profile and checks their key fields with a deterministic rule engine: missing documents, documents that are too old, and disagreements between documents and with the trip. Every finding names the rule, the documents and fields involved, and the official source. \\ The fall prototype covers the Netherlands and Norway for employed and student applicants. On two synthetic application files with 17 labelled errors, the rule engine reports every error and nothing else, and gives no finding on the error-free files. A language model now reads the fields from the document images for the applicant to confirm. Given the same images, the same model alone found 16 of the 17 errors but raised 6.5 further points per file, most of them asking for more than the official sources require; with the rule engine it found all 17 and raised none. The spring semester extends this to a labelled synthetic data set, a comparison with human reviewers and the monitoring of official pages. \\ \textbf{Keywords:} visa application, document verification, rule engine, vision-language model, source-grounded information
+%
+\abstract{Applicants for a Schengen short-stay visa in Türkiye prepare a file of about a dozen documents from requirements that are spread over several official pages and differ between destination states. General-purpose AI assistants answer such questions fluently, but they do not show which official sentence a requirement comes from, whether it is still in force, or whether the applicant's own documents agree with each other. \\ VisaAssist AI turns the official requirements into versioned data in which every checklist item and every rule cites its source passage. It builds a checklist for the applicant's destination and profile and checks their key fields with a deterministic rule engine: missing documents, documents that are too old, and disagreements between documents and with the trip. Every finding names the rule, the documents and fields involved, and the official source. \\ The fall prototype covers the Netherlands and Norway for employed and student applicants. On two synthetic application files with 17 labelled errors, the rule engine reports every error and nothing else, and gives no finding on the error-free files. A language model now reads the fields from the document images for the applicant to confirm. Given the same images, the same model alone found 16 of the 17 errors but raised 6.5 further points per file, most of them asking for more than the official sources require; with the rule engine it found all 17 and raised none. The spring semester extends this to a labelled synthetic data set, a comparison with human reviewers and the monitoring of official pages. \\ \textbf{Keywords:} visa application, document verification, rule engine, vision-language model, source-grounded information}
 
 \begin{document}
 
-% ================================================================ front matter
-\pagenumbering{roman}
-\input{frontmatter/titlepage}
-\input{frontmatter/declaration}
-\input{frontmatter/abstract}
-\input{frontmatter/ozet}
+%
+%% PRELIMINARIES
+%
+\maketitle
 
-\tableofcontents
-\listoffigures
-\listoftables
-\input{frontmatter/abbreviations}
+\addcontentsline{toc}{section}{\abstractname}
+\makeabstract
 
-% ================================================================ main matter
+\addcontentsline{toc}{section}{\contentsname}
+\maketableofcontents
+
+\addcontentsline{toc}{section}{\listoffigures}
+\makelistoffigures
+
+\addcontentsline{toc}{section}{\listoftables}
+\makelistoftables
+
+% List of abbreviations
+\addcontentsline{toc}{section}{\listofabbrv}
+\makelistofabbrv
+\begin{abbrv}
+    \item[ADR] Architecture Decision Record
+    \item[AES-GCM] Advanced Encryption Standard, Galois/Counter Mode
+    \item[API] Application Programming Interface
+    \item[AS] Research question (araştırma sorusu)
+    \item[CI] Continuous Integration
+    \item[EU] European Union
+    \item[FR / NFR] Functional / Non-functional Requirement
+    \item[H] Objective (hedef)
+    \item[KVKK] Personal Data Protection Law of Türkiye (Kişisel Verilerin Korunması Kanunu)
+    \item[LLM] Large Language Model
+    \item[OCR] Optical Character Recognition
+    \item[RAG] Retrieval-Augmented Generation
+    \item[SGK] Social Security Institution of Türkiye (Sosyal Güvenlik Kurumu)
+    \item[SUS] System Usability Scale
+    \item[VLM] Vision-Language Model
+    \item[WCAG] Web Content Accessibility Guidelines
+    \item[YÖK] Council of Higher Education of Türkiye (Yükseköğretim Kurulu)
+\end{abbrv}
+\newpage
+
+\pagenumbering{arabic} % Do not change
+\setcounter{page}{1} % Do not change
+
+%
+%% SECTIONS
+%
+\input{sections/1-introduction}
+\newpage
+\input{sections/2-related-works}
+\newpage
+\input{sections/3-design}
+\newpage
+\input{sections/4-methodology}
+\newpage
+\input{sections/5-experimental-setup}
+\newpage
+\input{sections/6-preliminary-work}
+\newpage
+\input{sections/7-conclusion}
+
+%
+%% BIBLIOGRAPHY
+%
 \clearpage
-\pagenumbering{arabic}
-\input{chapters/01-introduction}
-\input{chapters/02-background}
-\input{chapters/03-requirements}
-\input{chapters/04-design}
-\input{chapters/05-implementation}
-\input{chapters/06-testing-evaluation}
-\input{chapters/07-project-management}
-\input{chapters/08-ethics-privacy}
-\input{chapters/09-conclusion}
+\bibliographystyle{ieeetr}
+\addcontentsline{toc}{section}{References}
+\bibliography{references}
 
-% ================================================================ back matter
-\printbibliography[heading=bibintoc,title={References}]
-
+%
+%% APPENDICES
+%
+\clearpage
 \appendix
 \input{appendices/a-rules}
+\clearpage
 \input{appendices/b-screens}
 
 \end{document}

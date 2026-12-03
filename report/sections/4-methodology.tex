@@ -1,0 +1,194 @@
+\section{Methodology}\label{sec:methodology}
+Three choices shape how \project{} is built and evaluated. First, \emph{every requirement is taken
+from an official source}: the requirement data is written by hand from the consulates' pages and
+the EU list of supporting documents, and every checklist item and rule carries the source and the
+passage it rests on (Section~\ref{sec:rule-schema}). Second, \emph{the model proposes and the rules
+decide}: a language model only reads the values printed on a document, the applicant confirms them,
+and a deterministic rule engine compares the confirmed values with the requirements, so every
+finding can be traced to a rule and a source. Third, \emph{evidence before claims}: every result is
+a comparison against a reference or an alternative, measured on synthetic documents with labelled
+errors, and no score is promised in advance (Section~\ref{sec:success}). This section describes the
+development process that follows from these choices, the schedule and risks, and the ethical and
+legal considerations; Section~\ref{sec:setup} describes the experimental setup.
+
+\subsection{Development process}\label{ch:management}
+The project is developed by one person in weekly increments. Every piece of work starts as an
+issue with a completion criterion, is built on its own branch and reaches \texttt{main} through a
+pull request that passes the automated checks (Section~\ref{sec:tools}). Decisions that would be
+expensive to reverse, or that depart from the proposal, are recorded as architecture decision
+records (ADRs) in \texttt{docs/decisions/}; eight exist by 23 November 2026. A weekly note in
+\texttt{docs/weekly/} records what was done, what was demonstrated, the problems met, the limits
+of the work and the questions for the advisor.
+
+The advisor is met on Fridays. Meetings took place on 23 October and 20 November 2026; the three
+in between did not, and the weekly notes and questions were sent by e-mail instead. So that the
+work would not wait for the answers, the open questions were decided as proposed and recorded in
+ADR 0006 together with the cost of reversing each; at the meeting of 20 November the advisor kept
+all of them and changed one plan, the timing of the model (Section~\ref{sec:ai-design}).
+
+\subsection{Schedule}
+Table~\ref{tab:schedule} compares the fall roadmap with the dates on which the work was merged.
+The work packages of the proposal were front-loaded: everything planned up to week 13 was done
+by week 9, about four weeks ahead.
+
+\begin{table}[ht]
+  \centering
+  \small
+  \caption{Fall plan against the work done (W: course week; dates of the merged pull requests).}
+  \label{tab:schedule}
+  \begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{1.5cm}>{\raggedright\arraybackslash}p{2.3cm}@{}}
+    \toprule
+    Plan & Work & Done & Pull requests \\
+    \midrule
+    W5--W6 & requirements, sources, rule schema, design, ADR 0001--0003 & 29 Oct & up to \#40 \\
+    W7 & database, requirement data, checklist API & 5 Nov & \#42--\#50 \\
+    W8 & buffer; report sections 1, 2 and 4 & 12 Nov & \#52--\#56, \#82 \\
+    W9 & accounts, application files, encrypted upload (ADR 0004, 0005) & 10 Nov & \#58--\#66 \\
+    W10 & web client in two languages, wizard, checklist, destinations & 12 Nov & \#68--\#74, \#82 \\
+    W11 & application page, consent, upload; tried on a phone & 12 Nov & \#76, \#84 \\
+    W12 & field entry, rule engine & 12 Nov & \#80 \\
+    W13 & findings page, demo files, one-command setup & 20 Nov & \#82, \#94--\#100 \\
+    W14 & model reading, comparison, accessibility check & 28 Nov & \#110--\#120 \\
+    W15--W17 & checklist and assistant comparisons, usability check, report, presentation,
+      \texttt{v0.1.0} & in progress & \#92 \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+The time gained was first used for the report and the evaluation of the demo files. After the
+meeting of 20 November it goes to the model: rendering the demo documents as images, reading
+their fields with a hosted model, and comparing the model with and without the rule engine. The
+remaining fall work is planned so that everything is ready by 13 December 2026; the report is due
+on 20 December and the CMPE~491 presentation is on 23 December, which leaves a week to rehearse.
+
+\begin{table}[ht]
+  \centering
+  \small
+  \caption{Remaining fall work after 3 December 2026.}
+  \label{tab:remaining}
+  \begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}X@{}}
+    \toprule
+    Week & Work \\
+    \midrule
+    3 -- 6 Dec & checklists compiled by hand; recorded answers of two general chat assistants;
+      usability check with three people on synthetic documents \\
+    7 -- 13 Dec & results into Section~\ref{ch:evaluation}; report on the course template;
+      presentation; release \texttt{v0.1.0} \\
+    14 -- 23 Dec & rehearsal; submission by 20 December; presentation on 23 December \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsection{Risks}
+Table~\ref{tab:risks} lists the main risks with what is done about each.
+
+\begin{table}[ht]
+  \centering
+  \small
+  \caption{Risks and their mitigation.}
+  \label{tab:risks}
+  \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.6cm}X@{}}
+    \toprule
+    Risk & Mitigation \\
+    \midrule
+    Official requirements change & weekly snapshots with a manifest; requirement sets are
+      versioned, so earlier checks stay explainable; meaningful changes are reviewed before they
+      reach the rules \\
+    A source is silent on a limit & the engine's assumption is marked in the code, the data and
+      the report (ADR 0006) and named as a threat to validity \\
+    Model cost & USD 20 per month: prepaid credit and a hard limit in the provider account, logged cost per
+      call, calls stopped at the budget, no real calls in the automated tests (Section~\ref{sec:ai-design}) \\
+    Model reads a field wrongly & the applicant confirms every value before it is stored; the
+      rules decide, not the model \\
+    Personal data leaves Türkiye & only synthetic documents are sent to a model in the fall; a
+      model on the project's own or a Turkish server is planned for spring
+      (Section~\ref{ch:ethics}) \\
+    One developer, limited time & weekly increments with tests; the proposal's priority order:
+      simplify source monitoring first, then the assistant, keep the pre-check and the experiments \\
+    Presentation date not yet known & the remaining fall work is planned to finish by 13 December \\
+    Advisor meetings missed & weekly notes by e-mail; open questions decided and recorded with
+      the cost of reversal (ADR 0006) \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsection{Ethics, privacy and legal considerations}\label{ch:ethics}
+An application file holds copies of a passport, bank statements, payslips and social security
+records: personal data in the sense of the Turkish Personal Data Protection Law No.~6698 (KVKK).
+This section lists what the prototype does to protect them, what it does not do yet, and the
+limits of what the system may claim. It describes the design; it is not a legal opinion, and a
+review of the consent text and the data flows for KVKK is planned before any real document is
+uploaded (ADR 0006, decision 10), at the latest before the end of the spring semester, as the
+advisor asked on 20 November 2026.
+
+\subsubsection{Personal data in the prototype}
+\begin{description}[style=nextline,leftmargin=1.2cm]
+  \item[Consent] No document can be uploaded before the applicant has accepted a versioned consent
+    text that states the purpose, the storage, the retention and the right to withdraw. A new
+    version of the text is asked for again. Withdrawing consent deletes every document of the
+    applicant (ADR 0005).
+  \item[Purpose and minimisation] Documents are used only to check the application file. Only the
+    fields that a rule reads are entered; the location data of photographs is removed before
+    anything is stored.
+  \item[Security] Every document is encrypted with its own AES-256-GCM key, which is itself
+    encrypted with a master key kept outside the repository; the file name and the entered field
+    values are encrypted too. Passwords are stored as Argon2id hashes, sessions as hashes of
+    random tokens. A user reaches only their own files. The database and the API are not
+    published to the network.
+  \item[Retention and deletion] Documents are deleted automatically 30 days after the end of the
+    trip, and at once when the applicant deletes them or the application file. A kept check stores
+    rule states only, not the compared values.
+  \item[Where the data is] In the prototype everything runs on the developer's machine: the
+    encrypted files on a local volume, their metadata and the encrypted field values in
+    PostgreSQL. A deployment would have to state in which country the server stands, because
+    transfers of personal data abroad are regulated by Article~9 of the law.
+\end{description}
+
+\subsubsection{Data sent to a language model}
+From the fall prototype on, a hosted language model reads the fields of uploaded documents
+(Section~\ref{sec:ai-design}). Sending a real passport or bank statement to a provider abroad
+would be a transfer of personal data abroad and would depend on that provider's retention terms.
+The project therefore follows three rules: in the fall only synthetic documents marked SAMPLE are
+sent to a model; before real documents are allowed, the fields a check does not need are masked
+and the data flow is reviewed for KVKK; and the spring moves the extraction to a model that runs
+on the project's own server or a server in Türkiye, so that documents need not leave the country.
+
+\subsubsection{Synthetic data only}
+No real personal document is used in development, tests, the demonstration or the experiments.
+Every person, number and organisation in the demo files is invented and marked SAMPLE; the
+usability check with three people uses the same synthetic files, so it collects no personal data
+of its participants beyond their remarks.
+
+\subsubsection{Limits of what the system claims}
+The system helps to prepare a file. It does not predict, influence or guarantee a visa decision,
+which rests with the consulate, and every result page says so. Every requirement and finding
+shows the official passage it comes from, so the applicant can check it. Where a source is
+silent and the engine uses an assumption, the assumption is named (ADR 0006). The system sends
+nothing on the applicant's behalf: an e-mail to a consulate would be a prepared text that the
+applicant sends from their own address.
+
+\subsubsection{Licence and third-party material}
+The repository is public so that the course staff and the jury can review it, but it grants no
+open-source licence: its \texttt{LICENSE} file reserves all rights to the author, and any reuse
+needs written permission (ADR 0008). The university's technology transfer office confirmed on
+26 November 2026 that, under the Law on Intellectual and Artistic Works (No.~5846), a computer
+program is a work whose rights belong to its author: the university claims no rights to the code,
+and its notification rules apply to inventions, which a program alone is not. The office advised
+keeping the code confidential if it is to be commercialised; the repository stays public for the
+course review, and this can be revisited before any commercial step. The standards and regulations the system applies are listed in
+\texttt{docs/standards.md}.
+
+The copies of the official pages are kept on the developer's machine; the public repository holds
+only their manifest and the review notes, with links to the sources. Papers behind a paywall are
+cited, not stored. Open-source code may be reused only under a permissive licence (MIT, Apache-2.0,
+BSD) with its source recorded; code under the GPL or without a licence is not copied. No code has
+been taken from the similar projects of Section~\ref{sec:similar}; only ideas are reused, and they
+are cited.
+
+\subsubsection{Use of AI assistants}\label{sec:ai-use}
+An AI assistant (Claude, Anthropic) was used during development to draft code, tests,
+documentation and parts of this report. Its output was not accepted as given: the author analysed
+every proposal in detail and tested all of it, with the automated tests run locally before every
+pull request and the application tried by hand in a browser and on a phone, and changed or
+rejected what did not fit. The scope, the requirements and every design decision, recorded as
+ADRs, are the author's own, and the author is responsible for the whole content.

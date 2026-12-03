@@ -1,17 +1,18 @@
 # Report (LaTeX)
 
-Source of the CMPE 491/492 report. It is edited on Overleaf and kept here as the versioned copy.
+Source of the CMPE 491/492 report, written on the Istanbul Bilgi University thesis template.
 
-- **Compile:** Overleaf, compiler *pdfLaTeX*, bibliography tool *Biber* (Menu → Settings).
-- **Citations:** Chicago author-date (`biblatex-chicago`). Cite with `\autocite{key}` →
-  (Author Year), or `\textcite{key}` → Author (Year).
-- **References:** `references.bib`; replace it with the Better BibTeX export of the Zotero
-  collection "VisaAssist AI" once that is set up (keep the citation keys).
-- **Structure:** `main.tex` (preamble and order), `frontmatter/`, `chapters/`, `appendices/`,
-  `figures/` (exported from `docs/design/ui/`).
-- **Placeholders:** `\todo{...}` prints orange text; none may remain at submission
-  (`grep -rn '\\todo' report/`).
-- **Official template:** when the department's "Senior Design Project Final Report" template is
-  available, move the chapter files into it; they do not depend on this preamble.
-- **Sync with Overleaf:** download the project as a zip from Overleaf and copy the changed files
-  here in a pull request (or use Overleaf's GitHub sync, if available on your plan).
+- **Template files (not in the repository):** download the department's "Istanbul Bilgi
+  University Thesis Template" (course page, CMPE 491) and copy `ibu-thesis.sty` to
+  `report/styles/` and the university logo to `report/figures/LOGO.png`. Both stay local: the
+  template is the department's, so it is not redistributed here.
+- **Compile:** pdfLaTeX with BibTeX, from this folder: `latexmk -pdf main.tex`
+  (`latexmk -C` removes the build output). On Overleaf: compiler *pdfLaTeX*; Overleaf runs
+  BibTeX by itself.
+- **Citations:** IEEE numeric style (`ieeetr`), `\cite{key}`; entries in `references.bib`.
+- **Structure:** `main.tex` (preamble, front matter, order), `sections/` (1 Introduction to
+  7 Conclusion, the order the course asks for), `appendices/`, `figures/` (sources in
+  `figures/src/`), `data/` (evaluation results with their READMEs), `tools/`.
+- **Generated:** `appendices/a-rules.tex` comes from `data/requirements/`
+  (`cd backend && uv run python ../report/tools/rules_table.py`); do not edit it by hand.
+- **Submission file:** `123200171_Furkan_Ozdemir_Report1.pdf` (copy of `main.pdf`).

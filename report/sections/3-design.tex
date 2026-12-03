@@ -1,0 +1,352 @@
+\section{Design}\label{ch:design}
+% Draft v0.2, 20 November 2026. Sources: ADR 0002, ADR 0003, ADR 0007, docs/design/data-model.md,
+% data/requirements/README.md, docs/design/ui-design.md. Status per component: built / planned.
+
+\subsection{Requirements}\label{ch:requirements}
+% Source: docs/requirements.md (v0.2). Keep IDs identical so tests and report agree.
+
+The requirements were written in the first two weeks of the project from the approved proposal
+and the two scope decisions (ADR 0001 and ADR 0002), and were reviewed with the advisor on
+23 October 2026. Each requirement has an identifier that is used unchanged in the code, the tests
+and this report. The goals H1--H5 are the objectives of Section~\ref{ch:intro}.
+
+\subsubsection{Stakeholders}
+Table~\ref{tab:stakeholders} lists who uses the system or depends on its results.
+
+\begin{table}[ht]
+  \centering
+  \small
+  \caption{Stakeholders and their needs.}
+  \label{tab:stakeholders}
+  \begin{tabularx}{\textwidth}{@{}lX@{}}
+    \toprule
+    Role & Needs \\
+    \midrule
+    Applicant (employed or student) & know which documents are needed, upload them, see problems before applying \\
+    Administrator & maintain requirements and expert notes, review detected source changes before they go live \\
+    Researcher (project author) & generate labelled synthetic files, run and compare approaches, measure results \\
+    Advisor and course coordinator & follow progress, agree on success criteria, assess the outcome \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsubsection{Functional requirements}
+Table~\ref{tab:fr} lists the functional requirements. \emph{Must} is required for the semester's
+outcome, \emph{Should} is planned, \emph{Could} is done only if time allows. The last column gives
+the state on 20 November 2026; Section~\ref{ch:implementation} describes what was built.
+
+{\small
+\begin{longtable}{@{}p{1.1cm}>{\raggedright\arraybackslash}p{5.5cm}p{1.0cm}p{1.3cm}p{1.5cm}p{1.2cm}@{}}
+  \caption{Functional requirements.}\label{tab:fr}\\
+  \toprule
+  ID & Requirement & Goal & Priority & Semester & State \\
+  \midrule
+  \endfirsthead
+  \toprule
+  ID & Requirement & Goal & Priority & Semester & State \\
+  \midrule
+  \endhead
+  \bottomrule
+  \endfoot
+  \reqid{FR-01} & The applicant selects destination, visa type, profile and travel dates. & H1 & Must & Fall & done \\
+  \reqid{FR-02} & A personalised checklist; each item states how it is submitted and links to its official source. & H1, H4 & Must & Fall & done \\
+  \reqid{FR-03} & A discovery page shows Schengen membership, appointment and biometrics information and official links. & H1, H4 & Should & Fall & done \\
+  \reqid{FR-04} & Users register and log in; roles are applicant and administrator. & -- & Must & Fall & done \\
+  \reqid{FR-05} & The applicant creates, lists and deletes application files. & -- & Must & Fall & done \\
+  \reqid{FR-06} & The applicant tracks the application steps. & H1 & Should & Fall & done \\
+  \reqid{FR-07} & Upload per checklist item (PDF, JPEG, PNG), including from a phone camera. & H2 & Must & Fall & done \\
+  \reqid{FR-08} & The applicant enters or confirms the key fields of each document. & H2 & Must & Fall & done \\
+  \reqid{FR-09} & Rule checks detect missing, outdated and inconsistent documents. & H2 & Must & Fall & done \\
+  \reqid{FR-10} & Every finding shows the rule, the documents and fields involved, the official source and a severity. & H2, H4 & Must & Fall & done \\
+  \reqid{FR-11} & Deleting a document or an application file removes the stored files. & -- & Must & Fall & done \\
+  \reqid{FR-12} & The system classifies the type of an uploaded document. & H2 & Must & Spring & -- \\
+  \reqid{FR-13} & Fields are extracted with OCR and a vision-language model, with a confidence per field; low-confidence fields are confirmed by the applicant. & H2 & Must & Fall, Spring & ongoing \\
+  \reqid{FR-14} & Cross-document checks cover all pilot document pairs. & H2 & Must & Spring & partly \\
+  \reqid{FR-15} & An assistant answers from official sources and expert notes, cites its passages and gives no definitive answer without a source. & H4 & Must & Spring & -- \\
+  \reqid{FR-16} & Official pages are captured periodically; changes are detected, summarised, linked to requirements and approved by an administrator. & H3 & Must & Spring & partly \\
+  \reqid{FR-17} & After an approved change, affected applicants are notified. & H3 & Should & Spring & -- \\
+  \reqid{FR-18} & Administrators manage requirements and expert notes in the web application. & H3, H4 & Should & Spring & -- \\
+  \reqid{FR-19} & Long-running checks report their status to the browser. & -- & Should & Spring & -- \\
+  \reqid{FR-20} & The web application can be installed on a phone. & -- & Could & Spring & -- \\
+  \reqid{FR-21} & Applicants can message an expert. & -- & Could & Spring & -- \\
+  \reqid{FR-22} & Research tooling generates labelled synthetic files, runs an LLM-only baseline and computes the metrics. & H5 & Must & Spring & partly \\
+\end{longtable}
+}
+
+The checklist (\reqid{FR-02}) states whether an original, a copy or both are submitted, and the
+translation requirement of Norway; a notarisation label is not modelled because neither pilot
+source asks for one. \reqid{FR-14} is partly done because the name and passport-number
+comparisons already run across all pilot documents on the entered fields. \reqid{FR-16} is partly
+done because the pages are captured weekly and compared by hash; detecting meaningful changes and
+the approval step belong to spring. \reqid{FR-13} moved partly into the fall semester after the
+advisor meeting of 20 November 2026: the prototype reads the fields of the synthetic documents
+with a hosted model, and the applicant confirms them; OCR, confidence-based routing and a model
+that can run on the project's own server follow in spring. \reqid{FR-22} is partly done because
+two labelled demo files and the command that scores the rule engine on them exist
+(Section~\ref{ch:evaluation}).
+
+\subsubsection{Non-functional requirements}
+Table~\ref{tab:nfr} lists the non-functional requirements. Two of them shape the design more than
+the others. Privacy (\reqid{NFR-01}): the application files hold copies of passports, bank
+statements and payslips, which are personal data under the Turkish data-protection law (KVKK);
+Section~\ref{ch:ethics} describes the measures. Languages (\reqid{NFR-10}): the applicants read
+Turkish, the official sources are in English, so the interface is in both languages and quoted
+passages stay in their original language.
+
+\begin{table}[ht]
+  \centering
+  \small
+  \caption{Non-functional requirements.}
+  \label{tab:nfr}
+  \begin{tabularx}{\textwidth}{@{}p{3.4cm}X@{}}
+    \toprule
+    ID & Requirement \\
+    \midrule
+    \reqid{NFR-01} Privacy & consent before the first upload; documents encrypted at rest; limited retention; deletion on request; fields not needed for a check masked before any external AI call; no real personal documents in development, tests or experiments \\
+    \reqid{NFR-02} Security & salted password hashes; token-based authentication; access to one's own files only; secrets only in \texttt{.env}; the database not exposed to the network \\
+    \reqid{NFR-03} Transparency & every requirement, finding and answer links to its source; every result page states that the system prepares and does not predict a decision \\
+    \reqid{NFR-04} Usability & usable on a 375\,px wide phone screen and on desktop; status and findings understandable without technical knowledge \\
+    \reqid{NFR-05} Performance & rule checks within 2 seconds for one application file on the development machine; extraction time per document measured in spring \\
+    \reqid{NFR-06} Cost & model usage within USD 20 per month; the cost of every evaluation run logged \\
+    \reqid{NFR-07} Reproducibility & the system starts with Docker Compose following the README; pinned dependencies; lint and tests in CI on every pull request \\
+    \reqid{NFR-08} Maintainability & every rule has unit tests; decisions recorded as ADRs; code and repository documents in English \\
+    \reqid{NFR-09} Robustness & uploads validated for type and size (at most 10\,MB); liveness and readiness checks \\
+    \reqid{NFR-10} Languages & Turkish and English interface, selectable at any time; all interface text from translation files; quoted passages in their original language \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsubsection{Constraints}
+One developer at about 15 hours per week over two semesters; an API budget of at most USD 20 per
+month; evaluation on synthetic documents only, so results may not fully transfer to real
+applications. Official pages can change without notice; the pilot relies on the sources described
+in Section~\ref{ch:background}. The pilot covers one main destination, a second national layer,
+one visa category and two profiles.
+
+\subsubsection{Success criteria}\label{sec:success}
+Agreed with the advisor on 23 October 2026: every result is a comparison against a reference or
+an alternative, never an isolated score. Results are reported as measured; no score is promised
+in advance.
+
+\paragraph{End of fall (prototype).}
+\begin{itemize}
+  \item An applicant of each pilot profile completes the flow from profile to checklist, upload,
+    field entry and findings.
+  \item The generated checklist is compared item by item with a checklist compiled by hand from
+    the official sources; every item and every rule cites its source.
+  \item On the demo application files, the findings of the rule engine are compared with the
+    injected error labels: every injected error of the supported types is reported, and the
+    error-free file gets no finding.
+  \item The checklist of a pilot profile is compared with the answer of a general-purpose chat
+    assistant to the same question: missing items, wrong items and missing citations.
+  \item The language model that reads the fields is compared with the same model used alone on
+    the same demo files: labelled errors found, false alarms, time and cost (added after the
+    advisor meeting of 20 November 2026).
+  \item The system starts by following the README; all tests pass in CI.
+\end{itemize}
+
+\paragraph{End of spring (complete project).}
+\begin{itemize}
+  \item A labelled synthetic data set (about 200 files, more than 1,000 documents) with a frozen
+    test set.
+  \item Hybrid and LLM-only approaches compared per error type with precision, recall, F1,
+    false-alarm rate, time and cost per file (AS1).
+  \item Human reviewers compared with the hybrid system on a subset of the test set (AS2).
+  \item Change detection compared with labelled page versions against a plain text-diff baseline
+    (AS3).
+  \item Assistant answers compared with LLM-only answers: citation coverage and unsupported
+    statements.
+\end{itemize}
+
+\subsection{Architecture}
+The system starts small and adds a component only together with the feature that needs it
+(ADR 0002). The fall prototype consists of a web client, an API with the rule engine, one
+PostgreSQL database and an encrypted file store, started together with Docker Compose. After the
+advisor meeting of 20 November 2026 it also gets a model client that reads the fields of uploaded
+documents with a hosted model (ADR 0007). The job queue, source review, notifications and the
+assistant follow in the spring (Figure~\ref{fig:architecture}).
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=\textwidth]{design-arch.png}
+  \caption{Components of \project{}. Solid: built by 20 November 2026; dashed: added after
+    20 November (ADR 0007), now built; dotted: spring.}
+  \label{fig:architecture}
+\end{figure}
+
+\begin{table}[ht]
+  \centering
+  \small
+  \caption{Components, technology and status on 3 December 2026.}
+  \label{tab:components}
+  \begin{tabularx}{\textwidth}{@{}lXl@{}}
+    \toprule
+    Component & Technology & Status \\
+    \midrule
+    API & FastAPI, Pydantic, Python 3.12 & built \\
+    Database & PostgreSQL 17 with pgvector, SQLAlchemy 2, Alembic (7 migrations) & built \\
+    Requirement data & YAML files, schema validation, seed command & built \\
+    Source snapshots & snapshot command, SHA-256 manifest & built \\
+    Accounts, files, upload & Argon2id, session cookie, AES-256-GCM per document & built \\
+    Web client & React, TypeScript, Vite, TanStack Query, Tailwind CSS & built \\
+    Rule engine & Python, the twelve check kinds of Table~\ref{tab:rule-kinds} & built \\
+    Demo files and setup & synthetic files, Docker Compose, nginx & built \\
+    Field extraction & OpenAI model behind a provider-neutral client (ADR 0007) & built \\
+    Job queue and live updates & Celery, Redis, WebSocket & spring \\
+    Source review, notifications & text diff, administrator approval & spring \\
+    Assistant & retrieval over source passages, pgvector & spring \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Three simplifications keep the one-person schedule realistic: a small storage interface over a
+local volume with application-level encryption instead of an object store, direct pgvector
+queries instead of a retrieval framework, and Tesseract as the only OCR engine. Each can be
+replaced behind its interface later.
+
+\subsection{Requirement data and rule schema}\label{sec:rule-schema}
+Requirements are data, not code. A destination's rule set is the EU baseline plus one national
+layer; every checklist item and rule cites a source passage, and the loader rejects files whose
+sources, documents, fields or field types do not match. A \emph{requirement} is a checklist item:
+one document, the profiles it applies to and how it is submitted. A \emph{rule} checks the fields
+the applicant enters, with a severity and one of twelve check kinds
+(Table~\ref{tab:rule-kinds}). Listing~\ref{lst:rule} shows a requirement and the rule that checks
+it, both citing the same passage of the EU list \cite{eu2021harmonised}.
+
+\begin{table}[ht]
+  \centering
+  \small
+  \caption{Check kinds of the rule schema.}
+  \label{tab:rule-kinds}
+  \begin{tabularx}{\textwidth}{@{}lX@{}}
+    \toprule
+    Kind & Checks \\
+    \midrule
+    \texttt{max\_age} & a date field is not older than N months or years at the application date \\
+    \texttt{valid\_after\_trip} & a date (passport expiry) is at least N months after the trip ends \\
+    \texttt{min\_value}, \texttt{min\_amount} & a number or an amount in a currency reaches a minimum \\
+    \texttt{field\_true} & yes/no fields are confirmed (QR code readable, insurance territory) \\
+    \texttt{fields\_present} & the listed fields are filled in (contents of the employer letter) \\
+    \texttt{period\_covers\_trip} & a period (leave, insurance) covers the whole trip \\
+    \texttt{covers\_recent\_months} & a period (bank statement) covers the last N months \\
+    \texttt{recent\_monthly\_count} & one document per month for the last N months (payslips) \\
+    \texttt{names\_match}, \texttt{values\_match} & fields on other documents equal a reference field \\
+    \texttt{translation\_present} & every document not in the listed languages has a translation \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\begin{lstlisting}[caption={A requirement and its rule in \texttt{data/requirements/eu-tr.yaml}.},label={lst:rule}]
+- id: eu-req-payslips
+  document: payslip
+  profiles: [employed]
+  submit_as: copy
+  source: {source_id: eu-harmonised-list-tr, section: "I.4 Proof of means of subsistence",
+           passage: "Proof of regular income, such as salary slips for the last three months."}
+
+- id: eu-rule-payslips-last-3-months
+  severity: error
+  profiles: [employed]
+  check: {kind: recent_monthly_count, document: payslip, date_field: pay_month, months: 3}
+  source: {source_id: eu-harmonised-list-tr, section: "I.4 Proof of means of subsistence",
+           passage: "Proof of regular income, such as salary slips for the last three months."}
+\end{lstlisting}
+
+The current files hold 13 document types, 17 checklist items and 24 rules for the Netherlands and
+Norway. For an employed applicant to the Netherlands they give 12 documents and 16 rules; for a
+student, 9 documents and 11 rules.
+
+\subsection{Data model}
+The YAML files are the source of truth; the database keeps versioned copies of them so that every
+finding can be explained later (Figure~\ref{fig:data-model}). A \emph{requirement set} is one
+loaded version of the files, identified by the SHA-256 of their contents. The seed command loads
+the files as a set; loading unchanged files again changes nothing, and changed files give a new
+set that becomes the only active one, enforced by a partial unique index. Older sets are kept,
+because each check run records the set it used. Document types and their fields are versioned
+with the set as well, so a renamed field does not change how an earlier finding is shown.
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=\textwidth]{design-er.png}
+  \caption[Entities and relationships of the data model]{Entities and relationships (attributes in \texttt{docs/design/data-model.md}). All
+    tables except source changes and notifications are built; a finding is stored inside a kept
+    check run (Section~\ref{sec:engine}).}
+  \label{fig:data-model}
+\end{figure}
+
+\subsection{Checklist service}
+The request
+\begin{center}\texttt{GET /checklist?destination=NL\&profile=employed\&lang=tr}\end{center}
+returns the documents and rules
+of the active requirement set for one destination and profile (\reqid{FR-02}). Each item carries
+the document title in the chosen language, how it is submitted and its citation: the source's
+title, publisher and link, the section and the passage, and whether the rule is stated in the
+source or derived from it. For Norway the response also reports that documents must be
+translated into English or Norwegian. An unknown destination returns 404 with the available
+ones; a database without a loaded set returns 503. Thirteen integration tests check the counts
+above, the citations, both languages and the error responses against a real PostgreSQL database.
+
+\subsection{Source monitoring}\label{sec:design-sources}
+A snapshot command fetches the five official sources, stores a page only when its SHA-256 has
+changed and appends every attempt to a manifest. It was run on 23 October, 5 November and
+10 November 2026. Changed pages are reviewed by comparing their visible text and labelled
+meaningful, minor or cosmetic; only a meaningful change leads to an edit of the requirement
+files, which then produces a new requirement set. In these three runs five pages had a new hash:
+three without a visible change and two with a minor one. Detecting meaningful changes
+automatically, the administrator's approval and notifying only the application files whose
+findings change (\reqid{FR-16}, \reqid{FR-17}) are spring work and the subject of AS3.
+
+The copies of the official pages are kept on the developer's machine; the public repository holds
+only the manifest (time, hash, size), because the pages belong to third parties.
+
+\subsection{User interface}
+The interface is one responsive web application with Turkish and English text. The public
+checklist page (Figure~\ref{fig:ui-checklist}) needs no account: the visitor chooses a
+destination and a situation and sees every document with the official passage it comes from.
+The pages after login are described in Section~\ref{sec:web}; more screens are in
+Appendix~\ref{app:screens}.
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=\textwidth]{shot-checklist.png}
+  \caption{Public checklist for an employed applicant to the Netherlands, with the official
+    passage of the selected document.}
+  \label{fig:ui-checklist}
+\end{figure}
+
+\subsection{AI components and cost}\label{sec:ai-design}
+The original plan placed every AI component in the spring. At the meeting of 20 November 2026
+the advisor asked for the fall prototype to work with a model already, because a prototype of
+this proposal without one would not show its approach. The model choice stays open; the fall uses
+a strong hosted model, and the spring moves to the cheapest model that is good enough, preferably
+an open model on the project's own server or a server in Türkiye, which also answers the
+data-protection question of where personal data may be processed (Section~\ref{ch:ethics}).
+ADR 0007 records this decision.
+
+\paragraph{Field extraction (fall).} The applicant uploads a document; the model reads the fields
+that the document type defines and returns them with the value it found for each. The values are
+validated against the field types, like values the applicant types, and shown to the applicant, who confirms or
+corrects them before they are stored; the rule engine then decides as before. The model proposes,
+the rules decide, and no finding depends on the model's judgement alone. All model calls go
+through one client module, so the provider can be replaced without touching the rest of the
+system.
+
+\paragraph{What is sent to the model.} In the fall only synthetic documents marked SAMPLE are
+sent, from the demo files of Section~\ref{ch:evaluation}; no real personal document reaches a
+model provider. Masking the fields a check does not need before an external call
+(\reqid{NFR-01}) becomes necessary once real documents are allowed, and is spring work.
+
+\paragraph{Cost.} Spending is limited to USD 20 per month (\reqid{NFR-06}) in four ways: a
+prepaid credit of USD 20 without automatic recharge, a monthly hard spend limit of USD 20 in the
+provider account, a separate provider project with its own key, and the API's own log of every
+call with its tokens and cost, which stops calls when the month's cost reaches the budget. The
+automated tests make no real model call. Caching the result per document is planned. The models
+were fixed on 23 November 2026: \texttt{gpt-6.1-terra} for development (USD 1.00 per million input
+and 5.00 per million output tokens) and \texttt{gpt-6.2-sol} for the measurement and the
+presentation (USD 2.00 and 10.00). With about 2,500 input and up to 1,500 output tokens per
+document, one document costs at most about USD 0.01 with Terra and 0.02 with Sol; three runs of
+the comparison of Section~\ref{sec:model-comparison} on the 37 demo images stay below USD 3. The
+estimate is replaced by measured values after the first runs.
+
+\paragraph{Spring.} Document classification, OCR as a fallback, confidence per field with
+routing to the applicant, the assistant that answers from source passages, and summaries of
+source changes.
