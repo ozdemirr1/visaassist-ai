@@ -80,6 +80,14 @@ describe("findings", () => {
     expect(screen.getByText("Ön kontrol sonucu")).toBeInTheDocument();
   });
 
+  it("lead a failed rule in the list with what is wrong, and label its title as the rule", async () => {
+    await i18n.changeLanguage("tr");
+    render(<ChecklistView checklist={checklist} ruleResults={new Map([[failed.rule_id, failed]])} />);
+    const row = screen.getByRole("button", { name: /Banka dökümü son 3 ayı/ });
+    expect(row).toHaveTextContent(/^Banka hesap dökümü: Döküm başlangıcı 20 Aralık 2026/);
+    expect(row).toHaveTextContent("Kural: Banka dökümü son 3 ayı kapsıyor");
+  });
+
   it("format amounts, months, languages and lists", () => {
     const t = i18n.getFixedT("tr");
     expect(issueValue({ amount: 30000, currency: "EUR" }, "tr", t)).toBe("30.000 EUR");

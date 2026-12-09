@@ -2,6 +2,7 @@ import { type ReactNode, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import type { Checklist, ChecklistItem, RuleResult, RuleSummary } from "../api/types";
+import { issueText } from "./FindingsPanel";
 import { IconSearch } from "./icons";
 import { type SourceEntry, SourcePanel } from "./SourcePanel";
 
@@ -25,6 +26,26 @@ const STATUS_STYLE = {
   incomplete: "bg-warning-bg text-warning",
   skipped: "bg-ground text-muted",
 } as const;
+
+/**
+ * A rule in the list. A rule that failed or lacks a value leads with what is wrong; its title,
+ * which states the requirement, follows as "Rule: ..." so that it is not read as the result.
+ */
+function RuleLabel({ rule, result }: { rule: RuleSummary; result: RuleResult | undefined }) {
+  const { t, i18n } = useTranslation();
+  const issue = result && result.status !== "passed" ? result.issues[0] : undefined;
+  if (!issue) return <span className="text-left text-sm font-semibold">{rule.title}</span>;
+  return (
+    <span className="flex min-w-0 flex-col items-start gap-0.5 text-left">
+      <span className={`text-sm font-semibold ${result?.status === "failed" ? "text-error" : "text-warning"}`}>
+        {issueText(issue, i18n.language, t)}
+      </span>
+      <span className="text-xs text-muted">
+        {t("check.ruleLabel")}: <span>{rule.title}</span>
+      </span>
+    </span>
+  );
+}
 
 /** Documents as a table, the rules below, and the official source of the selected entry. */
 export function ChecklistView({ checklist, readyIds, itemPanel, ruleResults, rulePanel }: Props) {
@@ -225,7 +246,7 @@ export function ChecklistView({ checklist, readyIds, itemPanel, ruleResults, rul
                     onClick={() => select(rule.id)}
                     className={`${rowClass(rule.id)} flex min-h-11 items-center justify-between gap-3 px-3.5 py-1.5`}
                   >
-                    <span className="text-sm font-semibold">{rule.title}</span>
+                    <RuleLabel rule={rule} result={ruleResults?.get(rule.id)} />
                     {ruleResults?.has(rule.id) && (
                       <span
                         className={`ml-auto shrink-0 rounded-full px-2.5 py-0.5 text-[11px] font-bold ${

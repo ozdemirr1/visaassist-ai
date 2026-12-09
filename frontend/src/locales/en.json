@@ -170,7 +170,13 @@
     "allReady": "All documents are ready.",
     "routeLabel": "Route from Türkiye to {{destination}}",
     "steps": "Application steps",
-    "current": "in progress"
+    "current": "in progress",
+    "problems_one": "The pre-check found {{count}} problem",
+    "problems_other": "The pre-check found {{count}} problems",
+    "incompleteRules_one": "{{count}} rule lacks a value",
+    "incompleteRules_other": "{{count}} rules lack a value",
+    "checkSummary": "Pre-check summary",
+    "seeFindings": "See the results"
   },
   "shell": {
     "files": "Application files",
@@ -272,7 +278,8 @@
       "name_differs": "{{document}}: {{field}} is “{{value}}”; the passport says “{{expected}}”.",
       "value_differs": "{{document}}: {{field}} is “{{value}}”; the passport says “{{expected}}”.",
       "translation_missing": "{{document}}: the document is in {{value}}; a translation into one of these is needed: {{expected}}."
-    }
+    },
+    "ruleLabel": "Rule"
   },
   "destinations": {
     "kicker": "Before you apply",
