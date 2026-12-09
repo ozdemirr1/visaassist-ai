@@ -1,6 +1,6 @@
 # Usability check — protocol (fall prototype)
 
-Version 1, 3 December 2026. Sessions 3–6 December 2026; results go to report chapter 6 and the
+Version 2, 8 December 2026 (version 1 of 3 December had no recording). Sessions 8–11 December 2026; results go to report chapter 6 and the
 CMPE 491 presentation. Success criterion (report 3.5): "an applicant of each pilot profile completes
 the flow from profile to checklist, upload, field entry and findings".
 
@@ -15,16 +15,23 @@ it is not a statistical measure, and the report says so.
 - Three adults who did not take part in building VisaAssist AI; at least one who has applied for a
   Schengen visa before. Each is recorded only as P1, P2, P3 with one fact: Schengen visa applied
   for before (yes / no).
-- No personal data is collected: participants use the synthetic demo account and the SAMPLE
-  documents, never their own documents. No audio, video or screen recording is made; the
-  facilitator takes written notes.
+- Participants use the synthetic demo account and the SAMPLE documents, never their own
+  documents. With their oral consent the session is recorded: the screen (which shows only the
+  demo account) and the voices, no camera. The recordings stay on the facilitator's laptop, are
+  never committed or sent anywhere, and are deleted once the results table is filled, by
+  13 December 2026. The facilitator writes a transcript with names and other personal details
+  removed; it is kept locally (`.ai/usability/`), not in the repository. Only the results table
+  and the SUS answers are committed. A participant who declines the recording takes part with
+  written notes only.
 - Consent is asked orally with the text below, before the session starts.
 
 > Bu, bitirme projem VisaAssist AI'ın kullanılabilirlik denemesi. Sistemi değil, tasarımı
 > sınıyoruz; yanlış yapabileceğiniz bir şey yok. Sahte (SAMPLE işaretli) bir demo hesabı
-> kullanacaksınız; kendi belgelerinizi yüklemeyeceksiniz. Ses ya da görüntü kaydı almıyorum,
-> yalnızca not tutuyorum; adınız hiçbir yere yazılmayacak. İstediğiniz an bırakabilirsiniz.
-> Yaklaşık 20 dakika sürer. Katılmayı kabul ediyor musunuz?
+> kullanacaksınız; kendi belgelerinizi yüklemeyeceksiniz. Not almak yerine ekranı ve sesleri
+> kaydetmek istiyorum; kamera kaydı yok. Kayıt yalnızca benim bilgisayarımda kalır, kimseyle
+> paylaşılmaz ve 13 Aralık'a kadar silinir; yazıya dökerken adınızı ve kişisel bilgileri
+> çıkarırım, sizi P1 gibi bir kodla anarım. İstediğiniz an bırakabilir ya da kaydı durdurmamı
+> isteyebilirsiniz. Yaklaşık 20 dakika sürer. Katılmayı ve kaydı kabul ediyor musunuz?
 
 ## Setup (before each session)
 
@@ -37,7 +44,7 @@ docker compose exec api python -m app.demo.load --error E06 --error S04
 - Browser: Chrome, normal window, http://localhost:8080, logged out, language Turkish.
 - The demo password is written on the task card (DEMO_PASSWORD from `.env`).
 - `OPENAI_API_KEY` set, so "Belgeden oku" works (a few cents per session).
-- Timer ready; one results row per task (`report/data/usability/results-template.csv`).
+- Timer ready; one results row per task (`report/data/usability/results.csv`).
 - All sessions on the same laptop (the Docker setup listens only on 127.0.0.1); the phone layout
   was checked separately by the accessibility check of 28 November.
 
@@ -59,7 +66,7 @@ düşünün. Dosyası bu sistemde. Lütfen yaparken düşündüklerinizi sesli s
 | Measure | How |
 | --- | --- |
 | Completed | yes / with help / no. "With help" = the facilitator had to give a hint; give a hint only after 2 minutes without progress or when asked twice |
-| Time | seconds from reading the card to "done" (or giving up) |
+| Time | seconds from reading the card to "done" (or giving up), from the recording |
 | Errors | wrong path taken and noticed, wrong answer given |
 | Remarks | what the participant said or where they hesitated, in their words |
 
@@ -95,3 +102,10 @@ commonly cited average of many SUS studies.
 - SUS per participant and mean.
 - Problems found, each with how often it occurred and what will change; small fixes may be made
   before 13 December and are then named in the report as made after the check.
+
+## As run
+
+The sessions took place on 8–10 December 2026. They departed from this protocol in several ways
+(hints given more readily, audio only because the screen recording failed, SUS answered aloud,
+consent text naming 15 January 2027 as the deletion date); `report/data/usability/README.md` lists
+them and how each was scored.

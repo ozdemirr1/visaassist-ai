@@ -242,15 +242,69 @@ disabled) are also untested. The system is therefore not claimed to conform to W
 audit is planned for the spring. The reports are kept in \texttt{report/data/accessibility/}.
 
 \subsubsection{Usability check}\label{sec:usability-eval}
-Three people who did not build the system each perform five tasks on the demo account: open the
-Netherlands application and read its state, find the problem in it, show the official rule behind
-it, fill the passport's fields with \emph{Read from document} and save them, and find the
-checklist for a student travelling to Norway. For each task the facilitator records completion,
-time, errors and remarks; afterwards each participant fills in the System Usability Scale
-(SUS)~\cite{brooke1996sus}, in the author's Turkish translation. No personal data is collected
-and nothing is recorded but written notes (protocol: \texttt{docs/evaluation/usability-protocol.md}).
-The sessions take place between 3 and 6 December 2026; with three participants the check finds
-large problems and does not measure usability statistically.
+Three people who did not build the system (P1--P3: one had applied for a Schengen visa, one had
+helped to prepare an application, one had not) each performed five tasks on the demo account
+between 8 and 10 December 2026: T1 log in, open the Netherlands application and say its step and
+the days left to the appointment; T2 find the problem in it and explain it; T3 show the official
+rule behind it; T4 fill in the passport's fields with \emph{Read from document}, check them and
+save; T5 find the documents a student travelling to Norway needs. The sessions were recorded
+(audio only) with the participants' oral consent and scored from the transcripts; afterwards each
+participant answered the System Usability Scale (SUS)~\cite{brooke1996sus} in the author's Turkish
+translation. Protocol, results and the ways in which the sessions departed from the protocol are
+in \texttt{docs/evaluation/usability-protocol.md} and \texttt{report/data/usability/}.
+Table~\ref{tab:usability} gives the outcome per task.
+
+\begin{table}[ht]
+  \centering
+  \small
+  \caption{Usability check: outcome per task (\checkmark{} done without help, H done after a hint
+    from the facilitator, \texttimes{} not done).}
+  \label{tab:usability}
+  \begin{tabular}{@{}llccc@{}}
+    \toprule
+    & Task & P1 & P2 & P3 \\
+    \midrule
+    T1 & open the application, read its step and the days left & \checkmark & \checkmark & \checkmark \\
+    T2 & find the problem and explain it & \checkmark & \texttimes & H \\
+    T3 & show the official rule behind it & \checkmark & H & \checkmark \\
+    T4 & read the passport's fields, check them, save & \checkmark & H & H \\
+    T5 & documents for a student travelling to Norway & \checkmark & H & \checkmark \\
+    \midrule
+    & SUS score & 95 & 90 & 100 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Ten of the fifteen tasks were done without help, four after a hint and one not. P2 found the
+failing rule but explained it as the names being written in capital letters. The SUS scores are
+95, 90 and 100 (mean 95). Four problems stand out:
+\begin{enumerate}
+  \item \textbf{A failed rule reads as passed.} A finding is listed under the title of its rule,
+    which states the requirement (\emph{İsimler pasaportla uyuşuyor}, ``names match the
+    passport''), next to the mark that it failed. All three participants read the title aloud as
+    the problem; P1 corrected himself, P2 drew the wrong conclusion. \emph{Changed after the
+    check:} a failed rule now leads with what is wrong (``accommodation booking: guest name
+    `Deniz Başka'; the passport says `Deniz Örnek'\,''), and its title follows as ``Rule: \ldots''.
+  \item \textbf{The finding is out of sight.} P3 first said that all documents looked ready: the
+    document list of the step shows every document as uploaded, and the finding appears further
+    down. \emph{Changed after the check:} the application page now opens with a summary of the
+    failed and incomplete rules, the first finding and a link to the results.
+  \item \textbf{The model's values are not checked.} P1 found \emph{Read from document} on his
+    own, P2 and P3 were led to it; none of the three compared a read value with the image before
+    saving, although the task asked for it and the form marks the values that came from the
+    model. Since reading is where the model can be wrong (Section~\ref{sec:extraction-eval}), the
+    form should show the image beside the fields or ask for each value to be confirmed.
+  \item \textbf{Two lists answer the same question.} Two participants answered T5 from the Norway
+    application file rather than the checklist page, and P2 first read the number of documents
+    of the Netherlands file. The lists agree; the file's heading should state the destination and
+    profile more prominently.
+\end{enumerate}
+The check has clear limits. The participants know the author; the facilitator gave hints more
+readily than the protocol allows (each is counted as help); the SUS was answered aloud into the
+recording instead of on paper, which tends to raise scores; and no times were taken, because the
+screen recording failed. The scores are therefore not compared with SUS norms. The check shows
+where people stumble, not how usable the system is; a larger check with strangers and a
+facilitator who stays silent is part of the spring evaluation.
 
 \subsubsection{Generated checklist against a hand-compiled checklist}\label{sec:checklist-eval}
 For each pilot destination and profile, a checklist is compiled by hand from the official pages,
