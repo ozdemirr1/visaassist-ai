@@ -66,17 +66,7 @@ function RuleCard({ result, rule }: { result: RuleResult; rule: RuleSummary | un
   const failed = result.status === "failed";
   return (
     <li className="flex flex-col gap-2 rounded-[14px] bg-ground p-4">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <span className="font-bold">{rule?.title ?? result.rule_id}</span>
-        <span
-          className={`rounded-full px-2.5 py-0.5 text-[11px] font-bold ${
-            result.severity === "error" ? "bg-error-bg text-error" : "bg-warning-bg text-warning"
-          }`}
-        >
-          {t(`checklist.severity.${result.severity}`)}
-        </span>
-      </div>
-      <ul className="flex flex-col gap-1.5">
+      <ul className="flex flex-col gap-1.5 font-semibold">
         {result.issues.map((issue, index) => (
           <li
             key={`${issue.code}-${issue.document_id}-${issue.field}-${index}`}
@@ -88,6 +78,19 @@ function RuleCard({ result, rule }: { result: RuleResult; rule: RuleSummary | un
           </li>
         ))}
       </ul>
+      {/* The title states the requirement; after the finding it is labelled, not read as the result. */}
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <span className="text-sm text-muted">
+          {t("check.ruleLabel")}: <span className="font-bold text-ink">{rule?.title ?? result.rule_id}</span>
+        </span>
+        <span
+          className={`rounded-full px-2.5 py-0.5 text-[11px] font-bold ${
+            result.severity === "error" ? "bg-error-bg text-error" : "bg-warning-bg text-warning"
+          }`}
+        >
+          {t(`checklist.severity.${result.severity}`)}
+        </span>
+      </div>
       {rule && (
         <>
           {/* Official passages stay in their original language (NFR-10). */}

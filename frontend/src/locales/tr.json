@@ -170,7 +170,13 @@
     "allReady": "Bütün belgeler hazır.",
     "routeLabel": "Türkiye'den {{destination}} yönüne rota",
     "steps": "Başvuru adımları",
-    "current": "sürüyor"
+    "current": "sürüyor",
+    "problems_one": "Ön kontrol {{count}} sorun buldu",
+    "problems_other": "Ön kontrol {{count}} sorun buldu",
+    "incompleteRules_one": "{{count}} kural için bilgi eksik",
+    "incompleteRules_other": "{{count}} kural için bilgi eksik",
+    "checkSummary": "Ön kontrol özeti",
+    "seeFindings": "Sonuçlara bak"
   },
   "shell": {
     "files": "Başvuru dosyaları",
@@ -272,7 +278,8 @@
       "name_differs": "{{document}}: {{field}} “{{value}}”; pasaportta “{{expected}}” yazıyor.",
       "value_differs": "{{document}}: {{field}} “{{value}}”; pasaportta “{{expected}}” yazıyor.",
       "translation_missing": "{{document}}: belgenin dili {{value}}; şu dillerden birine tercümesi gerekli: {{expected}}."
-    }
+    },
+    "ruleLabel": "Kural"
   },
   "destinations": {
     "kicker": "Başvurmadan önce",

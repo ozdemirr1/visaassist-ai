@@ -14,7 +14,7 @@ import {
 import type { ApplicationFile, Language, Step } from "../api/types";
 import { ChecklistView } from "../components/ChecklistView";
 import { DocumentPanel } from "../components/DocumentPanel";
-import { FindingsPanel } from "../components/FindingsPanel";
+import { FindingsPanel, issueText } from "../components/FindingsPanel";
 import { ReadinessRing } from "../components/ReadinessRing";
 import { RequireLogin } from "../components/RequireLogin";
 import { RouteArc } from "../components/RouteArc";
@@ -51,6 +51,9 @@ function Detail({ file }: { file: ApplicationFile }) {
   const consent = useConsent();
   const check = useCheck(file.id, i18n.language as Language);
   const ruleResults = new Map(check.data?.rules.map((result) => [result.rule_id, result]));
+  const failedRules = check.data?.rules.filter((result) => result.status === "failed") ?? [];
+  const incompleteRules = check.data?.rules.filter((result) => result.status === "incomplete") ?? [];
+  const firstIssue = (failedRules[0] ?? incompleteRules[0])?.issues[0];
 
   const items = checklist.data?.items ?? [];
   const readyIds = new Set(documents.data?.map((document) => document.requirement_id));
@@ -139,6 +142,32 @@ function Detail({ file }: { file: ApplicationFile }) {
           </Link>
         </div>
       </section>
+
+      {firstIssue && (
+        <section
+          role="status"
+          aria-label={t("detail.checkSummary")}
+          className={`va-rise flex flex-wrap items-center justify-between gap-3 rounded-[18px] border p-4 ${
+            failedRules.length ? "border-error/30 bg-error-bg text-error" : "border-warning/30 bg-warning-bg text-warning"
+          }`}
+          style={{ animationDelay: "0.22s" }}
+        >
+          <div className="flex min-w-0 flex-col gap-1">
+            <p className="font-bold">
+              {failedRules.length > 0 && t("detail.problems", { count: failedRules.length })}
+              {failedRules.length > 0 && incompleteRules.length > 0 && " · "}
+              {incompleteRules.length > 0 && t("detail.incompleteRules", { count: incompleteRules.length })}
+            </p>
+            <p className="text-sm">{issueText(firstIssue, i18n.language, t)}</p>
+          </div>
+          <Link
+            to={`/applications/${file.id}/findings`}
+            className="va-btn inline-flex min-h-11 shrink-0 items-center rounded-xl bg-white px-4 text-sm font-bold text-ink"
+          >
+            {t("detail.seeFindings")}
+          </Link>
+        </section>
+      )}
 
       <section
         aria-label={t("detail.steps")}
