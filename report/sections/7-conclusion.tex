@@ -2,7 +2,7 @@
 
 \subsection{State of the work}
 The fall semester set out to build a working prototype of the document pre-check for the
-Schengen short-stay visa from Türkiye. On 3 December 2026 the prototype covers the Netherlands
+Schengen short-stay visa from Türkiye. On 10 December 2026 the prototype covers the Netherlands
 and Norway for employed and student applicants. The requirements are versioned data in which
 every checklist item and rule cites its official passage; the web client shows the checklist in
 Turkish and English, keeps an application file with its steps, stores the uploaded documents
@@ -18,9 +18,12 @@ README and all tests pass in CI. The model read all 90 stated values of the erro
 images after one change of its prompt. Given the same images, the model alone found 16 of the 17
 labelled errors and raised 6.5 further points per file; with the rule engine it found all 17 and
 raised none (Section~\ref{sec:model-comparison}). An automated accessibility check scored 100 on
-all six pages and views. The comparisons of the generated checklist with a hand-compiled one and
-with two general chat assistants, and the usability check, are made in the first week of
-December (Sections~\ref{sec:checklist-eval}, \ref{sec:chat-eval} and~\ref{sec:usability-eval}).
+all six pages and views. The generated checklist agreed with checklists compiled by hand from the
+official pages (one detail wrong in 21 items), but so did the answers of two free general chat
+assistants, which were even more complete on Norway (Sections~\ref{sec:checklist-eval}
+and~\ref{sec:chat-eval}); the project's contribution is the check of the applicant's documents,
+not the list. In the usability check three people did 10 of 15 tasks without help; two of the four problems
+they met were fixed and two are planned (Section~\ref{sec:usability-eval}).
 
 The main limitation is the data: every document is synthetic, clean and rendered by the project
 itself, and the reading prompt was adjusted on the same images it was evaluated on. Whether the

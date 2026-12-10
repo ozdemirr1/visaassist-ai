@@ -1,6 +1,7 @@
 # What VisaAssist AI Adds Beyond a General Chat Assistant
 
-Version 0.1 · 2026-10-23 · Living document; examples are added as features are built.
+Version 0.2 · 2026-12-10 · Living document; examples are added as features are built. Version 0.2
+adds the results of the checklist comparison of 10 December 2026 to 2.2 and 2.3.
 
 The advisor's question (meeting of 23 October 2026): an applicant can already ask ChatGPT or
 Claude which documents a Schengen visa needs, so what does this project add? This document
@@ -55,6 +56,14 @@ unofficial agency pages.
 checklist compiled by hand from the official sources", and the comparison with a chat
 assistant's answer (missing items, wrong items, missing citations).
 
+**Result, 10 December 2026** (`report/data/checklist/`, report 6.2.4 and 6.2.7). ChatGPT (free,
+signed out) and Claude (free plan), both with web search, named every item of the hand-compiled
+checklists for both profiles, with no wrong detail, and cited the right official pages; Claude per
+item, ChatGPT per section. Their few extra items came from the service provider's checklist and
+were labelled as such. The claim that a general assistant lists the documents unreliably is not
+supported and is withdrawn. What remains is the difference this section names: neither quoted the
+passage or the version of the page, and an answer can differ on another day.
+
 ### 2.3 Destination-specific rules instead of a "Schengen average"
 The EU baseline is the same for all Schengen states in Türkiye, but the national layers differ
 (`docs/sources.md`, section 3): Norway requires every document in English or Norwegian and no
@@ -66,6 +75,9 @@ translation requirement or a Netherlands applicant may pay for translations that
 
 **Requirements:** FR-02, FR-09 · **Measured by:** the checklist comparison above, run for both
 destinations.
+
+**Result, 10 December 2026.** Not supported: both assistants gave Norway's translation rule and
+none for the Netherlands, and listed only the documents of the chosen destination.
 
 ### 2.4 Checking the applicant's own documents against each other
 The rule engine compares fields across documents: the name on the passport and on the insurance,
@@ -115,8 +127,8 @@ service sends all fields to that service under its own retention terms.
 | Difference | Section | Evidence |
 | --- | --- | --- |
 | Notifies affected applicants after an approved source change | 2.1 | AS3, notification test |
-| Requirements tied to source passage and version | 2.2 | Checklist comparisons (fall) |
-| Destination-specific rules | 2.3 | Checklist comparison, NL and NO |
+| Requirements tied to source passage and version | 2.2 | Checklist comparisons (fall): passage and version only; listing itself on a par |
+| Destination-specific rules | 2.3 | Checklist comparison, NL and NO: not supported against assistants with web search |
 | Cross-document checks on the applicant's files | 2.4 | AS1, AS2 |
 | Known error rates per error type | 2.5 | AS1, AS2 |
 | Application state and deadlines over time | 2.6 | Usability check |

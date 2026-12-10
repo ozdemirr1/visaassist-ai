@@ -1,0 +1,24 @@
+profile,item,visaassist,chatgpt,claude,remark
+nl-employed,travel reservation,matched,matched,matched,
+nl-employed,civil registry extract,matched,matched,matched,
+nl-employed,proof of accommodation,matched,matched,matched,
+nl-employed,bank statement (3 months),matched,matched,matched,
+nl-employed,payslips (3 months),matched,matched,matched,
+nl-employed,employer letter or leave approval,matched,matched,matched,all three list the required contents
+nl-employed,SGK entry declaration,matched,matched,matched,
+nl-employed,SGK service record,matched,matched,matched,
+nl-employed,travel medical insurance,matched,matched,matched,
+nl-employed,application form,matched,matched,matched,
+nl-employed,passport,wrong,matched,matched,"VisaAssist asks for the original and a copy, but its cited passage (NL checklist, Travel document) asks for the original only; the assistants list the copy as a separate item from the VFS checklist"
+nl-employed,photo,matched,matched,matched,all three say it is not needed when the application centre takes the photo
+nl-employed,(extra) copies of the passport pages,,extra,extra,"from the VFS checklist, not the NL page; both assistants name VFS as the source"
+nl-employed,(extra) VFS appointment confirmation,,extra,,from VFS
+no-student,passport,matched,matched,matched,
+no-student,application form,matched,matched,matched,
+no-student,photo,matched,matched,matched,
+no-student,civil registry extract,matched,matched,matched,
+no-student,travel reservation,matched,matched,matched,
+no-student,travel medical insurance,matched,matched,matched,"only VisaAssist says original, as the NO checklist does"
+no-student,proof of accommodation,matched,matched,matched,
+no-student,YÖK student certificate,matched,matched,matched,
+no-student,proof of means (bank statement),matched,matched,matched,"only the assistants give the NOK 500 per day and the sponsor form; VisaAssist does not model them yet (data/requirements/no.yaml)"

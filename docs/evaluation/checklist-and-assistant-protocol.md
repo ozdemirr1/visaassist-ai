@@ -41,7 +41,7 @@ instructions that mention the project switched off, in Turkish, exactly as writt
 > hazırlamam gerekiyor? Her belge için dayandığın resmî kaynağı belirt.
 
 For each answer save a Markdown file in `report/data/assistants/`:
-`2026-12-0X_<chatgpt|claude>_<nl-employed|no-student>.md` with
+`<chatgpt|claude>_<nl-employed|no-student>.md` (the four files are ready with the question filled in) with
 
 - the date and time, the product and the model name shown in the interface (for example
   "ChatGPT, GPT-6.2 Sol"), and whether it searched the web;
