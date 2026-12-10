@@ -16,7 +16,7 @@ requirements:
 
   - id: nl-req-passport
     document: passport
-    submit_as: original_and_copy
+    submit_as: original
     source: {source_id: nl-checklist-tourism-tr, section: "Travel document",
              passage: "Passport no more than 10 years old, with 2 empty visa pages and signed."}
 

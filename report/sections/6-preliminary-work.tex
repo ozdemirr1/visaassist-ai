@@ -4,8 +4,8 @@ This section reports the work of the fall semester: the system as built
 Section~\ref{sec:setup}.
 
 \subsection{Implementation}\label{ch:implementation}
-This section describes the system as it stands on 3 December 2026: a backend with 270 automated
-tests and a web client with 42, built in pull requests up to \#120. The applicant enters the
+This section describes the system as it stands on 10 December 2026: a backend with 270 automated
+tests and a web client with 43, built in pull requests up to \#130. The applicant enters the
 fields of a document or lets a language model read them from the image and confirms them
 (Section~\ref{sec:ai-design}); every other part runs without a model.
 
@@ -318,8 +318,8 @@ differs from the page), \emph{missing}, or, for items the pages do not ask for, 
 \paragraph{Result.} Table~\ref{tab:checklist-compare} gives the counts, together with those of
 the chat assistants of Section~\ref{sec:chat-eval}. The generated checklist contains every
 hand-compiled item of both profiles and no extra item. One detail is wrong: for the Netherlands
-it asks for the passport as original and copy, while the passage it cites asks for the original
-only. For Norway it lists the proof of means but not the amount the checklist names (NOK 500 per
+it asked for the passport as original and copy, while the passage it cites asks for the original
+only; the requirement file was corrected after the comparison. For Norway it lists the proof of means but not the amount the checklist names (NOK 500 per
 day) or the sponsor form, which the requirement file records as not yet modelled.
 
 \begin{table}[ht]
@@ -449,7 +449,9 @@ time and can be checked when the official pages change.
     for Norway the application form, passport and photograph are exempt from translation
     (ADR 0006). A consulate may apply these differently.
   \item \textbf{One author.} Requirements, rules, labels and evaluation were prepared by the same
-    person; the independent checklist and the human reviewers of the spring reduce this.
+    person, and so was the hand-compiled checklist; the participants of the usability check know
+    the author. Human reviewers and participants without a tie to the project in the spring reduce
+    this.
   \item \textbf{Prompt adjusted on the evaluation images.} The reading prompt was changed once
     after a development run on the 23 error-free images that the comparison also uses
     (Section~\ref{sec:extraction-eval}); the 14 images with an error were not used for it.

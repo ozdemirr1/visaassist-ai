@@ -9,7 +9,7 @@ nl-employed,SGK entry declaration,matched,matched,matched,
 nl-employed,SGK service record,matched,matched,matched,
 nl-employed,travel medical insurance,matched,matched,matched,
 nl-employed,application form,matched,matched,matched,
-nl-employed,passport,wrong,matched,matched,"VisaAssist asks for the original and a copy, but its cited passage (NL checklist, Travel document) asks for the original only; the assistants list the copy as a separate item from the VFS checklist"
+nl-employed,passport,wrong,matched,matched,"VisaAssist asks for the original and a copy, but its cited passage (NL checklist, Travel document) asks for the original only; the assistants list the copy as a separate item from the VFS checklist; corrected in data/requirements/nl.yaml after the comparison"
 nl-employed,photo,matched,matched,matched,all three say it is not needed when the application centre takes the photo
 nl-employed,(extra) copies of the passport pages,,extra,extra,"from the VFS checklist, not the NL page; both assistants name VFS as the source"
 nl-employed,(extra) VFS appointment confirmation,,extra,,from VFS

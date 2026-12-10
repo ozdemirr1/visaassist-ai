@@ -25,6 +25,34 @@ and~\ref{sec:chat-eval}); the project's contribution is the check of the applica
 not the list. In the usability check three people did 10 of 15 tasks without help; two of the four problems
 they met were fixed and two are planned (Section~\ref{sec:usability-eval}).
 
+Table~\ref{tab:criteria} sets the fall success criteria against the results.
+
+\begin{table}[ht]
+  \centering
+  \small
+  \caption{Fall success criteria (Section~\ref{sec:success}) against the results.}
+  \label{tab:criteria}
+  \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X l@{}}
+    \toprule
+    Criterion & Result & Section \\
+    \midrule
+    Each pilot profile completes the flow from profile to findings & works for both profiles;
+      three people did 10 of 15 tasks without help & \ref{sec:usability-eval} \\
+    Generated checklist against one compiled by hand; every item cites its source & 20 of 21
+      items agree, one detail corrected afterwards; every item quotes its passage &
+      \ref{sec:checklist-eval} \\
+    Rule engine against the injected error labels & 17 of 17 errors, no finding on the
+      error-free files & \ref{sec:demo-eval} \\
+    Checklist against a general chat assistant & both free assistants as complete; they do not
+      quote the passage & \ref{sec:chat-eval} \\
+    Model with and without the rule engine & 17 against 16 of 17 errors; 0 against 6.5 further
+      points per file & \ref{sec:model-comparison} \\
+    Starts from the README; all tests pass in CI & yes (270 backend, 43 web client tests) &
+      \ref{sec:setup} \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
 The main limitation is the data: every document is synthetic, clean and rendered by the project
 itself, and the reading prompt was adjusted on the same images it was evaluated on. Whether the
 results hold for scanned or photographed real documents, for more destinations and for more error
