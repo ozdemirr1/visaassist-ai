@@ -169,8 +169,7 @@ administrator's pages and the remaining AI components belong to spring.
 
 \subsection{Results of the fall evaluation}\label{ch:evaluation}
 The fall success criteria (Section~\ref{sec:success}) compare the prototype with a reference or an
-alternative. This section reports what was measured up to 3 December 2026; the comparisons that
-need people are made in the first week of December.
+alternative. This section reports what was measured up to 10 December 2026.
 
 \subsubsection{Rule engine on the demo files}\label{sec:demo-eval}
 \paragraph{Method.} The two demo files of Section~\ref{sec:demo} are first checked as they are,
@@ -307,12 +306,49 @@ where people stumble, not how usable the system is; a larger check with stranger
 facilitator who stays silent is part of the spring evaluation.
 
 \subsubsection{Generated checklist against a hand-compiled checklist}\label{sec:checklist-eval}
-For each pilot destination and profile, a checklist is compiled by hand from the official pages,
-without looking at the requirement files, and compared item by item with the generated one:
-items missing from either side, items that differ in how they are submitted, and items whose
-citation does not support them. It is made between 3 and 6 December 2026 following the protocol in
-\texttt{docs/evaluation/checklist-and-assistant-protocol.md}; the compiler wrote the requirement
-files in October, so the two lists are not fully independent.
+\paragraph{Method.} For each pilot profile the author compiled the documents to submit by hand on
+10 December 2026, from the official pages only (the Netherlands' checklist for Türkiye, Norway's
+checklist of January 2025 and the EU list for Türkiye), without opening the requirement files or
+the application. Each hand-compiled item was then looked up in the generated checklist and
+scored as \emph{matched} (present, and submitted as the page says), \emph{wrong} (a detail
+differs from the page), \emph{missing}, or, for items the pages do not ask for, \emph{extra}
+(protocol: \texttt{docs/evaluation/checklist-and-assistant-protocol.md}; data:
+\texttt{report/data/checklist/}).
+
+\paragraph{Result.} Table~\ref{tab:checklist-compare} gives the counts, together with those of
+the chat assistants of Section~\ref{sec:chat-eval}. The generated checklist contains every
+hand-compiled item of both profiles and no extra item. One detail is wrong: for the Netherlands
+it asks for the passport as original and copy, while the passage it cites asks for the original
+only. For Norway it lists the proof of means but not the amount the checklist names (NOK 500 per
+day) or the sponsor form, which the requirement file records as not yet modelled.
+
+\begin{table}[ht]
+  \centering
+  \small
+  \caption{Hand-compiled checklist against the generated checklist and two general chat
+    assistants (10 December 2026).}
+  \label{tab:checklist-compare}
+  \begin{tabular}{@{}lccc@{}}
+    \toprule
+    & VisaAssist AI & ChatGPT (free) & Claude (free) \\
+    \midrule
+    \multicolumn{4}{@{}l}{\emph{Netherlands, employed: 12 items}} \\
+    matched / wrong / missing & 11 / 1 / 0 & 12 / 0 / 0 & 12 / 0 / 0 \\
+    extra & 0 & 2 & 1 \\
+    \multicolumn{4}{@{}l}{\emph{Norway, student: 9 items}} \\
+    matched / wrong / missing & 9 / 0 / 0 & 9 / 0 / 0 & 9 / 0 / 0 \\
+    extra & 0 & 0 & 0 \\
+    \midrule
+    source per item & quoted passage & page per section & source tag \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\paragraph{What the result shows and what it does not.} On these two profiles the generated
+checklist agrees with the official pages, item by item. The comparison is not fully independent:
+the compiler also wrote the requirement files in October, and four items that the compiler had
+not recorded (the Netherlands' application form, passport and photo, Norway's proof of means)
+were added by the scorer from the same pages. Two profiles are a small sample.
 
 \subsubsection{Reading the fields of the documents}\label{sec:extraction-eval}
 Before the comparison, the model's reading was scored alone on the 23 error-free document images
@@ -374,13 +410,31 @@ equally a limit: it does not see what no rule describes. The rule engine side co
 and takes longer because each document is read in its own call; the calls could run in parallel.
 
 \subsubsection{A general chat assistant}\label{sec:chat-eval}
-The same question about the documents for one pilot profile is put to two general chat assistants
-(ChatGPT and Claude), with the date and the product version recorded. Each answer is compared with
-the hand-compiled checklist: missing items, wrong items, items without a source, and items taken
-from another destination, such as a translation requirement for the Netherlands or none for
-Norway. This also provides the evidence the advisor asked for behind the claims of
-\texttt{docs/positioning.md}.
+\paragraph{Method.} The same question for each profile (Turkish, asking for the documents and the
+official source of each) was put on 10 December 2026 to two general chat assistants in a new
+chat, once and without follow-up questions: ChatGPT, free and signed out, whose interface names
+no model; and Claude on the free plan of a new account (``Sonnet 5.5''). The free versions were
+chosen because VisaAssist AI is free: the comparison is with what a person gets without paying.
+Both searched the web. The answers are kept verbatim in \texttt{report/data/assistants/} and were
+scored against the hand-compiled checklist like the generated one.
 
+\paragraph{Result.} Both assistants named every hand-compiled item of both profiles, with no
+wrong detail and no rule taken from the other destination (Table~\ref{tab:checklist-compare}).
+Their extra items came from the visa service provider's checklist (copies of all passport pages,
+the appointment confirmation), and both said so. On Norway they were more complete than the
+generated checklist: both gave the NOK 500 per day and the sponsor form. Claude marked every item
+with its source; ChatGPT linked the right official pages section by section. Neither quoted the
+official sentence, and both added advice beyond the lists, marked as advice (a cover letter,
+a transcript, an itinerary).
+
+\paragraph{What this means for the project.} For listing the documents of these two profiles, a
+free general assistant with web search is about as complete as the generated checklist. The claim
+of \texttt{docs/positioning.md} that general assistants list documents unreliably is therefore
+not supported by this test and is withdrawn. What the assistants did not do is what the
+comparison of Section~\ref{sec:model-comparison} measured: check the applicant's own documents
+against each other and against the trip, with every finding tied to a quoted passage. The
+project's contribution lies there, together with versioned data that gives the same answer every
+time and can be checked when the official pages change.
 
 \subsection{Threats to validity}
 \begin{itemize}
