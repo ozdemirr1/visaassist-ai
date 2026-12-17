@@ -70,6 +70,29 @@ The spring semester follows the proposal (Section~\ref{sec:rq}):
   \item moving the extraction to an open model on the project's own server or a server in Türkiye,
     masking the fields a check does not need, and a KVKK review before real documents are allowed.
 \end{itemize}
+Table~\ref{tab:spring-plan} places this work on the weeks of the CMPE~492 calendar (spring 2027);
+the dates are planned, not done.
+
+\begin{table}[ht]
+  \centering
+  \small
+  \caption{Spring plan by course week (CMPE~492, spring 2027).}
+  \label{tab:spring-plan}
+  \begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{3.6cm}@{}}
+    \toprule
+    Weeks & Work & Result \\
+    \midrule
+    1--3 & generator of labelled synthetic files: harder documents (scans, photos, other layouts), more error types; frozen test set & data set, \reqid{FR-22} \\
+    4--6 & AS1: hybrid system against the model alone per error type (precision, recall, F1, false alarms, time, cost) & AS1 results \\
+    5--8 & open model on the project's own server or a server in Türkiye; masking of unneeded fields; KVKK review of the data flow & model in Türkiye; KVKK review \\
+    7--9 & AS3: change detection on the official pages against a text-diff baseline; administrator approval; notifying affected applicants & \reqid{FR-16}, \reqid{FR-17} \\
+    8--10 & AS2: human reviewers against the system on part of the test set; source-grounded assistant & AS2 results, \reqid{FR-15} \\
+    10--11 & final report, poster, demo, release \texttt{v1.0.0} & final report \\
+    12--15 & supervisor feedback, rehearsal, final presentation & presentation \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
 If the system is used beyond the project, anonymised records of which checks failed could show
 where applicants most often go wrong. This is a possible direction, not something the project
 measures.
