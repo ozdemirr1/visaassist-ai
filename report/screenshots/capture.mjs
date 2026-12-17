@@ -15,6 +15,8 @@ const PASSWORD = process.env.DEMO_PASSWORD;
 const LANG = process.env.SHOT_LANG ?? "en";
 const OUT = process.env.OUT_DIR ?? join(dirname(fileURLToPath(import.meta.url)), "..", "figures");
 const HEADERS = { "X-Requested-With": "visaassist" };
+// SHOTS=name,name takes only those shots (names without "shot-" and ".png").
+const ONLY = process.env.SHOTS ? process.env.SHOTS.split(",").map((s) => s.trim()) : null;
 
 if (!PASSWORD) {
   console.error("Set DEMO_PASSWORD to the demo account's password.");
@@ -63,6 +65,7 @@ async function open(page, path) {
 }
 
 async function shot(name, take) {
+  if (ONLY && !ONLY.includes(name)) return;
   const file = join(OUT, `shot-${name}.png`);
   console.log(`taking shot-${name}.png`);
   try {
@@ -176,6 +179,13 @@ try {
   });
   await shot("mobile-findings", async (file) => {
     await open(mobile, `/applications/${nl.id}/findings`);
+    // Start at the problems, so the failed rule is in view above the bottom navigation.
+    await mobile.locator("#findings-failed").scrollIntoViewIfNeeded();
+    await mobile.evaluate(() => {
+      const top = document.querySelector("#findings-failed").getBoundingClientRect().top;
+      window.scrollBy(0, top - 96);
+    });
+    await settle(mobile);
     await mobile.screenshot({ path: file });
   });
   await phone.close();
